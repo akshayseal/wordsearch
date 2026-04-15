@@ -1,0 +1,492 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times; color: #144b1a; -webkit-text-stroke: #144b1a}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times; color: #0d3ec5; -webkit-text-stroke: #0d3ec5}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 12.0px Helvetica; font-kerning: none; -webkit-text-stroke: 0px #000000}
+    span.s3 {font-kerning: none; background-color: rgba(0, 0, 0, 0.039)}
+    span.s4 {font: 12.0px Helvetica; font-kerning: none; color: #000000; -webkit-text-stroke: 0px #000000}
+    span.s5 {font: 14.0px Times; text-decoration: underline ; font-kerning: none; background-color: #ffffff; -webkit-text-stroke: 0px #0d3ec5}
+    span.s6 {font: 14.0px Times; font-kerning: none; color: #144b1a; background-color: rgba(0, 0, 0, 0.039); -webkit-text-stroke: 0px #144b1a}
+    span.s7 {font: 12.0px 'Apple Color Emoji'; font-kerning: none}
+    span.s8 {font: 12.0px 'Lucida Grande'; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;Word Search Tournament Pro&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>:root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--primary: #4f46e5; --primary-light: #eef2ff; --primary-dark: #3730a3;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--success: #16a34a; --success-light: #f0fdf4;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--warning: #d97706; --warning-light: #fffbeb;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--danger: #dc2626; --danger-light: #fef2f2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--gray-500: #6b7280; --gray-800: #1f2937;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--radius: 10px; --radius-lg: 14px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--shadow: 0 1px 3px rgba(0,0,0,0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* Anti-Cheat: Disable Selection */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>body {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>background: #f0f2f8; color: var(--gray-800); min-height: 100vh;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>user-select: none; -webkit-user-select: none;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.app { display: flex; flex-direction: column; min-height: 100vh; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.header { background: var(--primary); color: white; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 60px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.nav-tabs { display: flex; gap: 4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.nav-tab { padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; color: rgba(255,255,255,0.75); border: none; background: transparent; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.nav-tab.active { background: white; color: var(--primary); font-weight: 600; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.panel { display: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.panel.active { display: block; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.card { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 1.5rem; margin-bottom: 1.5rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* Inputs */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.form-group { margin-bottom: 1rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--gray-500); margin-bottom: 5px; text-transform: uppercase; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>input, select, textarea { width: 100%; padding: 10px; border: 1.5px solid var(--gray-200); border-radius: var(--radius); font-size: 0.9rem; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* Difficulty Checkboxes */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 5px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.check-card { border: 1.5px solid var(--gray-200); padding: 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.85rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.check-card input { width: auto; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* Editor Table */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.editor-row { display: grid; grid-template-columns: 1fr 2fr 40px; gap: 10px; margin-bottom: 8px; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* Grid Styles */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.word-grid { display: inline-grid; gap: 2px; background: var(--gray-200); border: 2px solid var(--gray-300); padding: 2px; cursor: crosshair; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.grid-cell { width: 34px; height: 34px; background: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; border-radius: 2px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.grid-cell.highlighted { background: #bfdbfe; color: #1e40af; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.grid-cell.found { background: #bbf7d0; color: #14532d; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.clue-item { padding: 10px; border-bottom: 1px solid var(--gray-100); font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.clue-item.found { text-decoration: line-through; color: var(--success); opacity: 0.7; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn { padding: 10px 20px; border-radius: var(--radius); font-weight: 600; cursor: pointer; border: none; transition: 0.2s; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-primary { background: var(--primary); color: white; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-danger { background: var(--danger); color: white; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.hidden { display: none !important; }</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body oncontextmenu="return false;"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="app"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;header class="header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1 style="font-size:1.1rem"&gt;Tournament Admin&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="nav-tabs"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="nav-tab active" onclick="switchTab('designer')"&gt;Designer&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="nav-tab" onclick="switchTab('student')"&gt;Play Game&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="nav-tab" onclick="switchTab('leaderboard')"&gt;Results&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;main class="main"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="panel-designer" class="panel active"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div style="display:grid; grid-template-columns: 1fr 350px; gap: 20px;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card-header"&gt;&lt;h3&gt;1. Difficulty &amp; Layout&lt;/h3&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;label&gt;Game Title&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;input type="text" id="puzzleTitle" value="Weekly Quiz Challenge"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div style="display:flex; gap:10px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group" style="flex:1"&gt;&lt;label&gt;Width&lt;/label&gt;&lt;input type="number" id="gridW" value="12"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group" style="flex:1"&gt;&lt;label&gt;Height&lt;/label&gt;&lt;input type="number" id="gridH" value="12"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;label&gt;Allowed Directions&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="dir-grid" id="dirContainer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;label class="check-card"&gt;&lt;input type="checkbox" class="dir-opt" value="h" checked&gt; Horizontal&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;label class="check-card"&gt;&lt;input type="checkbox" class="dir-opt" value="v" checked&gt; Vertical&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;label class="check-card"&gt;&lt;input type="checkbox" class="dir-opt" value="d" checked&gt; Diagonal&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;label class="check-card"&gt;&lt;input type="checkbox" id="optBackwards"&gt; Allow Backwards&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button class="btn btn-primary" style="padding:5px" onclick="toggleAllDirs()"&gt;Select All&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h3&gt;2. Word &amp; Clue Editor&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button class="btn btn-primary" onclick="addWordRow()"&gt;+ Add Word&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="wordClueContainer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-primary" style="width:100%; font-size:1.2rem; padding:15px" onclick="generateGame()"&gt;GENERATE TOURNAMENT ROOM&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card" id="codeCard" style="display:none; text-align:center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;label&gt;Share Code&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 id="displayCode" style="font-size:2.5rem; letter-spacing:5px; margin:10px 0; color:var(--primary)"&gt;------&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="qrcode" style="display:flex; justify-content:center; margin:10px"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p style="font-size:0.8rem; color:var(--gray-500)"&gt;Students enter this code to join&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3&gt;Active Rooms&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="roomList" style="margin-top:10px"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="panel-student" class="panel"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="joinScreen" class="card" style="max-width:500px; margin: 0 auto;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2 style="text-align:center; margin-bottom:20px"&gt;Join Room&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Room Code&lt;/label&gt;&lt;input type="text" id="joinCode" maxlength="6" style="text-align:center; font-size:1.5rem"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Your Name&lt;/label&gt;&lt;input type="text" id="studentName"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-primary" style="width:100%" onclick="joinRoom()"&gt;Enter Game&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="playScreen" class="hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="display:grid; grid-template-columns: 1fr 300px; gap: 20px;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h2 id="playTitle"&gt;Loading...&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h2 id="timer"&gt;00:00&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="gridContainer" style="overflow:auto; text-align:center"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h3&gt;Solve the Clues&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="clueList" style="margin-top:10px"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="panel-leaderboard" class="panel"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Hall of Fame&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="lbStats" style="margin-top:20px"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">// --- FIREBASE CONFIGURATION ---</span></p>
+<p class="p1"><span class="s1">const firebaseConfig = {</span></p>
+<p class="p3"><span class="s2"><span class="Apple-converted-space">  </span>apiKey: "</span><span class="s3">AIzaSyCQM57n71uM3Br5NA7Dbcrqo_Sv_y9jScM</span><span class="s2">",</span></p>
+<p class="p3"><span class="s2"><span class="Apple-converted-space">  </span>authDomain: "</span><span class="s3">indac-word-search.firebaseapp.com</span><span class="s2">",</span></p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">  </span>databaseURL: "<a href="https://console.firebase.google.com/u/0/project/indac-word-search/database/indac-word-search-default-rtdb/data/~2F"><span class="s5">https://indac-word-search-default-rtdb.asia-southeast1.firebasedatabase.app/</span></a>",</span></p>
+<p class="p3"><span class="s2"><span class="Apple-converted-space">  </span>projectId: "</span><span class="s3">indac-word-search</span><span class="s2">”,</span></p>
+<p class="p3"><span class="s2"><span class="Apple-converted-space">  </span>storageBucket: "</span><span class="s3">indac-word-search.firebasestorage.app</span><span class="s2">",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>messagingSenderId: "</span><span class="s6">583798482487</span><span class="s1">",</span></p>
+<p class="p3"><span class="s2"><span class="Apple-converted-space">  </span>appId: "</span><span class="s3">1:583798482487:web:9a37243e79b7d4fa5081b2</span><span class="s2">"</span></p>
+<p class="p1"><span class="s1">};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Initialize Firebase</span></p>
+<p class="p1"><span class="s1">firebase.initializeApp(firebaseConfig);</span></p>
+<p class="p1"><span class="s1">const database = firebase.database();</span></p>
+<p class="p1"><span class="s1">// ------------------------------</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">let games = {};</span></p>
+<p class="p1"><span class="s1">// ... rest of your existing code</span></p>
+<p class="p1"><span class="s1">let games = {};</span></p>
+<p class="p1"><span class="s1">let currentGame = null;</span></p>
+<p class="p1"><span class="s1">let leaderboard = [];</span></p>
+<p class="p1"><span class="s1">let isMouseDown = false;</span></p>
+<p class="p1"><span class="s1">let startCell = null;</span></p>
+<p class="p1"><span class="s1">let foundWords = new Set();</span></p>
+<p class="p1"><span class="s1">let timerInterval = null;</span></p>
+<p class="p1"><span class="s1">let startTime = null;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// --- UTILS ---</span></p>
+<p class="p1"><span class="s1">function genCode() { return Math.random().toString(36).substring(2, 8).toUpperCase(); }</span></p>
+<p class="p1"><span class="s1">function switchTab(t) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.panel, .nav-tab').forEach(el =&gt; el.classList.remove('active'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('panel-' + t).classList.add('active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.querySelector(`[onclick="switchTab('${t}')"]`).classList.add('active');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// --- ADMIN EDITOR ---</span></p>
+<p class="p1"><span class="s1">function addWordRow(w = '', c = '') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const container = document.getElementById('wordClueContainer');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const div = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>div.className = 'editor-row';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>div.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input type="text" class="row-w" placeholder="Word" value="${w}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input type="text" class="row-c" placeholder="Clue (what the student sees)" value="${c}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-danger" onclick="this.parentElement.remove()"&gt;×&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>container.appendChild(div);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function toggleAllDirs() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const checks = document.querySelectorAll('.dir-opt');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const allChecked = Array.from(checks).every(c =&gt; c.checked);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>checks.forEach(c =&gt; c.checked = !allChecked);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('optBackwards').checked = !allChecked;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Pre-fill some defaults</span></p>
+<p class="p1"><span class="s1">addWordRow('OXYGEN', 'The gas humans breathe to survive');</span></p>
+<p class="p1"><span class="s1">addWordRow('PYTHON', 'A popular coding language named after a snake');</span></p>
+<p class="p1"><span class="s1">addWordRow('MARS', 'The Red Planet');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// --- GRID GENERATOR ---</span></p>
+<p class="p1"><span class="s1">function generateGame() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const rows = document.querySelectorAll('.editor-row');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const data = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>rows.forEach(r =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const w = r.querySelector('.row-w').value.trim().toUpperCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const c = r.querySelector('.row-c').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(w &amp;&amp; c) data.push({w, c});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!data.length) return alert("Add words first!");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const W = parseInt(document.getElementById('gridW').value);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const H = parseInt(document.getElementById('gridH').value);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const code = genCode();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Get Directions</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const dirs = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(document.querySelector('.dir-opt[value="h"]').checked) dirs.push([0,1]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(document.querySelector('.dir-opt[value="v"]').checked) dirs.push([1,0]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(document.querySelector('.dir-opt[value="d"]').checked) dirs.push([1,1], [1,-1]);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(document.getElementById('optBackwards').checked) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const back = dirs.map(([r,c]) =&gt; [-r, -c]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>dirs.push(...back);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const {grid, placed} = buildGrid(data.map(d =&gt; d.w), W, H, dirs);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const gameObj = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>title: document.getElementById('puzzleTitle').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>grid, placed, data, W, H, code</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// SAVE TO FIREBASE</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>database.ref('rooms/' + code).set(gameObj).then(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('displayCode').innerText = code;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('codeCard').style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>alert("Game is now LIVE online!");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('displayCode').innerText = code;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('codeCard').style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderRooms();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function buildGrid(words, W, H, directions) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const grid = Array.from({length:H}, () =&gt; Array(W).fill(null));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const placed = {};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>words.sort((a,b) =&gt; b.length - a.length).forEach(word =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let success = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let attempts = 100;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>while(!success &amp;&amp; attempts &gt; 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>attempts--;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const dir = directions[Math.floor(Math.random() * directions.length)];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const r = Math.floor(Math.random() * H);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const c = Math.floor(Math.random() * W);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if(canPlace(word, r, c, dir, grid, W, H)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const positions = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>for(let i=0; i&lt;word.length; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const nr = r + i*dir[0], nc = c + i*dir[1];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>grid[nr][nc] = word[i];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>positions.push(`${nr}-${nc}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>placed[word] = positions;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>success = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>for(let r=0; r&lt;H; r++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for(let c=0; c&lt;W; c++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if(!grid[r][c]) grid[r][c] = alpha[Math.floor(Math.random()*26)];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return {grid, placed};</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function canPlace(word, r, c, dir, grid, W, H) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>for(let i=0; i&lt;word.length; i++) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const nr = r + i*dir[0], nc = c + i*dir[1];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(nr&lt;0 || nr&gt;=H || nc&lt;0 || nc&gt;=W) return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(grid[nr][nc] &amp;&amp; grid[nr][nc] !== word[i]) return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return true;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// --- GAMEPLAY ---</span></p>
+<p class="p1"><span class="s1">function joinRoom() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const code = document.getElementById('joinCode').value.toUpperCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const name = document.getElementById('studentName').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!games[code]) return alert("Room not found!");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!name) return alert("Enter your name!");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>currentGame = games[code];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>currentGame.playerName = name;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>foundWords.clear();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('joinScreen').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('playScreen').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('playTitle').innerText = currentGame.title;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderPlayGrid();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderClues();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>startTimer();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Refresh Anti-Cheat</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>window.onbeforeunload = () =&gt; "Game in progress! Progress will be lost.";</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderPlayGrid() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const container = document.getElementById('gridContainer');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>container.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const gridEl = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>gridEl.className = 'word-grid';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>gridEl.style.gridTemplateColumns = `repeat(${currentGame.W}, 34px)`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>currentGame.grid.forEach((row, r) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>row.forEach((char, c) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const cell = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cell.className = 'grid-cell';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cell.innerText = char;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cell.dataset.pos = `${r}-${c}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cell.onmousedown = () =&gt; startSelect(r, c);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cell.onmouseenter = () =&gt; updateSelect(r, c);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cell.onmouseup = () =&gt; endSelect();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gridEl.appendChild(cell);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>container.appendChild(gridEl);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderClues() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const list = document.getElementById('clueList');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>list.innerHTML = currentGame.data.map(item =&gt; `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="clue-item" id="clue-${item.w}"&gt;</span><span class="s7">❓</span><span class="s1"> ${item.c}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`).join('');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function startSelect(r, c) { isMouseDown = true; startCell = {r, c}; }</span></p>
+<p class="p1"><span class="s1">function updateSelect(r, c) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!isMouseDown) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.grid-cell').forEach(el =&gt; el.classList.remove('highlighted'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>getLine(startCell.r, startCell.c, r, c).forEach(pos =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.querySelector(`[data-pos="${pos}"]`).classList.add('highlighted');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function endSelect() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>isMouseDown = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const selected = Array.from(document.querySelectorAll('.highlighted')).map(el =&gt; el.dataset.pos);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const word = checkWord(selected);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(word) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>foundWords.add(word);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>selected.forEach(pos =&gt; document.querySelector(`[data-pos="${pos}"]`).classList.add('found'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById(`clue-${word}`).classList.add('found');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById(`clue-${word}`).innerText = `</span><span class="s8">✓</span><span class="s1"> Found: ${word}`;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(foundWords.size === currentGame.data.length) finishGame();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.grid-cell').forEach(el =&gt; el.classList.remove('highlighted'));</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function getLine(r1, c1, r2, c2) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const dr = r2 - r1, dc = c2 - c1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const steps = Math.max(Math.abs(dr), Math.abs(dc));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (steps === 0) return [`${r1}-${c1}`];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const res = [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const ir = dr / steps, ic = dc / steps;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Only allow straight lines (H, V, or perfect D)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (Math.abs(ir) === 1 || ir === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (Math.abs(ic) === 1 || ic === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>for(let i=0; i&lt;=steps; i++) res.push(`${Math.round(r1 + i*ir)}-${Math.round(c1 + i*ic)}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return res;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function checkWord(posArr) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const posStr = posArr.join(',');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const posStrRev = [...posArr].reverse().join(',');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>for(let word in currentGame.placed) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const target = currentGame.placed[word].join(',');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(target === posStr || target === posStrRev) return word;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return null;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function startTimer() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>startTime = Date.now();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>timerInterval = setInterval(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const diff = Math.floor((Date.now() - startTime) / 1000);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const m = Math.floor(diff/60).toString().padStart(2, '0');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const s = (diff%60).toString().padStart(2, '0');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('timer').innerText = `${m}:${s}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}, 1000);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function finishGame() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>clearInterval(timerInterval);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const finalTime = document.getElementById('timer').innerText;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>window.onbeforeunload = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alert(`Congratulations ${currentGame.playerName}! You finished in ${finalTime}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>leaderboard.push({name: currentGame.playerName, time: finalTime, room: currentGame.code});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>switchTab('leaderboard');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderLeaderboard();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderLeaderboard() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const cont = document.getElementById('lbStats');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>cont.innerHTML = leaderboard.map(e =&gt; `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="card" style="margin-bottom:5px; display:flex; justify-content:space-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span&gt;&lt;strong&gt;${e.name}&lt;/strong&gt; (Room: ${e.room})&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span style="color:var(--primary)"&gt;${e.time}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`).join('') || "No one has finished yet!";</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderRooms() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const cont = document.getElementById('roomList');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>cont.innerHTML = Object.keys(games).map(code =&gt; `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="font-size:0.8rem; padding:5px; border-bottom:1px solid #eee"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>${games[code].title} - &lt;strong&gt;${code}&lt;/strong&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`).join('');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// Global Mouse Up to catch release outside grid</span></p>
+<p class="p1"><span class="s1">window.onmouseup = () =&gt; isMouseDown = false;</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
