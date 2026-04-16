@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Search Tournament Pro</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #4f46e5; --primary-light: #eef2ff; --primary-dark: #3730a3;
+    --success: #16a34a; --success-light: #f0fdf4;
+    --warning: #d97706; --warning-light: #fffbeb;
+    --danger: #dc2626; --danger-light: #fef2f2;
+    --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+    --gray-500: #6b7280; --gray-800: #1f2937;
+    --radius: 10px; --radius-lg: 14px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  
+  /* Anti-Cheat: Disable Selection */
+  body { 
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+    background: #f0f2f8; color: var(--gray-800); min-height: 100vh;
+    user-select: none; -webkit-user-select: none; 
+  }
+  
+  .app { display: flex; flex-direction: column; min-height: 100vh; }
+  .header { background: var(--primary); color: white; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-tab { padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; color: rgba(255,255,255,0.75); border: none; background: transparent; }
+  .nav-tab.active { background: white; color: var(--primary); font-weight: 600; }
+  
+  .main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  
+  .card { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 1.5rem; margin-bottom: 1.5rem; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  
+  /* Inputs */
+  .form-group { margin-bottom: 1rem; }
+  label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--gray-500); margin-bottom: 5px; text-transform: uppercase; }
+  input, select, textarea { width: 100%; padding: 10px; border: 1.5px solid var(--gray-200); border-radius: var(--radius); font-size: 0.9rem; }
+  
+  /* Difficulty Checkboxes */
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 5px; }
+  .check-card { border: 1.5px solid var(--gray-200); padding: 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.85rem; }
+  .check-card input { width: auto; }
+
+  /* Editor Table */
+  .editor-row { display: grid; grid-template-columns: 1fr 2fr 40px; gap: 10px; margin-bottom: 8px; }
+  
+  /* Grid Styles */
+  .word-grid { display: inline-grid; gap: 2px; background: var(--gray-200); border: 2px solid var(--gray-300); padding: 2px; cursor: crosshair; }
+  .grid-cell { width: 34px; height: 34px; background: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; border-radius: 2px; }
+  .grid-cell.highlighted { background: #bfdbfe; color: #1e40af; }
+  .grid-cell.found { background: #bbf7d0; color: #14532d; }
+
+  .clue-item { padding: 10px; border-bottom: 1px solid var(--gray-100); font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
+  .clue-item.found { text-decoration: line-through; color: var(--success); opacity: 0.7; }
+  
+  .btn { padding: 10px 20px; border-radius: var(--radius); font-weight: 600; cursor: pointer; border: none; transition: 0.2s; }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-danger { background: var(--danger); color: white; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="app">
+  <header class="header">
+    <h1 style="font-size:1.1rem">Tournament Admin</h1>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('designer')">Designer</button>
+      <button class="nav-tab" onclick="switchTab('student')">Play Game</button>
+      <button class="nav-tab" onclick="switchTab('leaderboard')">Results</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="panel-designer" class="panel active">
+      <div style="display:grid; grid-template-columns: 1fr 350px; gap: 20px;">
+        <div>
+          <div class="card">
+            <div class="card-header"><h3>1. Difficulty & Layout</h3></div>
+            <div class="form-group">
+              <label>Game Title</label>
+              <input type="text" id="puzzleTitle" value="Weekly Quiz Challenge">
+            </div>
+            <div style="display:flex; gap:10px">
+              <div class="form-group" style="flex:1"><label>Width</label><input type="number" id="gridW" value="12"></div>
+              <div class="form-group" style="flex:1"><label>Height</label><input type="number" id="gridH" value="12"></div>
+            </div>
+            <label>Allowed Directions</label>
+            <div class="dir-grid" id="dirContainer">
+              <label class="check-card"><input type="checkbox" class="dir-opt" value="h" checked> Horizontal</label>
+              <label class="check-card"><input type="checkbox" class="dir-opt" value="v" checked> Vertical</label>
+              <label class="check-card"><input type="checkbox" class="dir-opt" value="d" checked> Diagonal</label>
+              <label class="check-card"><input type="checkbox" id="optBackwards"> Allow Backwards</label>
+              <button class="btn btn-primary" style="padding:5px" onclick="toggleAllDirs()">Select All</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>2. Word & Clue Editor</h3>
+              <button class="btn btn-primary" onclick="addWordRow()">+ Add Word</button>
+            </div>
+            <div id="wordClueContainer">
+              </div>
+          </div>
+          
+          <button class="btn btn-primary" style="width:100%; font-size:1.2rem; padding:15px" onclick="generateGame()">GENERATE TOURNAMENT ROOM</button>
+        </div>
+
+        <div>
+          <div class="card" id="codeCard" style="display:none; text-align:center">
+            <label>Share Code</label>
+            <h2 id="displayCode" style="font-size:2.5rem; letter-spacing:5px; margin:10px 0; color:var(--primary)">------</h2>
+            <div id="qrcode" style="display:flex; justify-content:center; margin:10px"></div>
+            <p style="font-size:0.8rem; color:var(--gray-500)">Students enter this code to join</p>
+          </div>
+          <div class="card">
+            <h3>Active Rooms</h3>
+            <div id="roomList" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-student" class="panel">
+      <div id="joinScreen" class="card" style="max-width:500px; margin: 0 auto;">
+        <h2 style="text-align:center; margin-bottom:20px">Join Room</h2>
+        <div class="form-group"><label>Room Code</label><input type="text" id="joinCode" maxlength="6" style="text-align:center; font-size:1.5rem"></div>
+        <div class="form-group"><label>Your Name</label><input type="text" id="studentName"></div>
+        <button class="btn btn-primary" style="width:100%" onclick="joinRoom()">Enter Game</button>
+      </div>
+
+      <div id="playScreen" class="hidden">
+        <div style="display:grid; grid-template-columns: 1fr 300px; gap: 20px;">
+          <div class="card">
+            <div class="card-header">
+              <h2 id="playTitle">Loading...</h2>
+              <h2 id="timer">00:00</h2>
+            </div>
+            <div id="gridContainer" style="overflow:auto; text-align:center"></div>
+          </div>
+          <div class="card">
+            <h3>Solve the Clues</h3>
+            <div id="clueList" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-leaderboard" class="panel">
+      <div class="card">
+        <h2>Hall of Fame</h2>
+        <div id="lbStats" style="margin-top:20px"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// --- FIREBASE CONFIGURATION ---
+const firebaseConfig = {
+  apiKey: "AIzaSyCQM57n71uM3Br5NA7Dbcrqo_Sv_y9jScM",
+  authDomain: "indac-word-search.firebaseapp.com",
+  databaseURL: "https://indac-word-search-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "indac-word-search”,
+  storageBucket: "indac-word-search.firebasestorage.app",
+  messagingSenderId: "583798482487",
+  appId: "1:583798482487:web:9a37243e79b7d4fa5081b2"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+// ------------------------------
+
+let games = {};
+// ... rest of your existing code
+let games = {};
+let currentGame = null;
+let leaderboard = [];
+let isMouseDown = false;
+let startCell = null;
+let foundWords = new Set();
+let timerInterval = null;
+let startTime = null;
+
+// --- UTILS ---
+function genCode() { return Math.random().toString(36).substring(2, 8).toUpperCase(); }
+function switchTab(t) {
+    document.querySelectorAll('.panel, .nav-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('panel-' + t).classList.add('active');
+    document.querySelector(`[onclick="switchTab('${t}')"]`).classList.add('active');
+}
+
+// --- ADMIN EDITOR ---
+function addWordRow(w = '', c = '') {
+    const container = document.getElementById('wordClueContainer');
+    const div = document.createElement('div');
+    div.className = 'editor-row';
+    div.innerHTML = `
+        <input type="text" class="row-w" placeholder="Word" value="${w}">
+        <input type="text" class="row-c" placeholder="Clue (what the student sees)" value="${c}">
+        <button class="btn btn-danger" onclick="this.parentElement.remove()">×</button>
+    `;
+    container.appendChild(div);
+}
+
+function toggleAllDirs() {
+    const checks = document.querySelectorAll('.dir-opt');
+    const allChecked = Array.from(checks).every(c => c.checked);
+    checks.forEach(c => c.checked = !allChecked);
+    document.getElementById('optBackwards').checked = !allChecked;
+}
+
+// Pre-fill some defaults
+addWordRow('OXYGEN', 'The gas humans breathe to survive');
+addWordRow('PYTHON', 'A popular coding language named after a snake');
+addWordRow('MARS', 'The Red Planet');
+
+// --- GRID GENERATOR ---
+function generateGame() {
+    const rows = document.querySelectorAll('.editor-row');
+    const data = [];
+    rows.forEach(r => {
+        const w = r.querySelector('.row-w').value.trim().toUpperCase();
+        const c = r.querySelector('.row-c').value.trim();
+        if(w && c) data.push({w, c});
+    });
+
+    if(!data.length) return alert("Add words first!");
+
+    const W = parseInt(document.getElementById('gridW').value);
+    const H = parseInt(document.getElementById('gridH').value);
+    const code = genCode();
+    
+    // Get Directions
+    const dirs = [];
+    if(document.querySelector('.dir-opt[value="h"]').checked) dirs.push([0,1]);
+    if(document.querySelector('.dir-opt[value="v"]').checked) dirs.push([1,0]);
+    if(document.querySelector('.dir-opt[value="d"]').checked) dirs.push([1,1], [1,-1]);
+    
+    if(document.getElementById('optBackwards').checked) {
+        const back = dirs.map(([r,c]) => [-r, -c]);
+        dirs.push(...back);
+    }
+
+    const {grid, placed} = buildGrid(data.map(d => d.w), W, H, dirs);
+    
+    const gameObj = {
+        title: document.getElementById('puzzleTitle').value,
+        grid, placed, data, W, H, code
+    };
+
+    // SAVE TO FIREBASE
+    database.ref('rooms/' + code).set(gameObj).then(() => {
+        document.getElementById('displayCode').innerText = code;
+        document.getElementById('codeCard').style.display = 'block';
+        alert("Game is now LIVE online!");
+    });
+}
+
+    document.getElementById('displayCode').innerText = code;
+    document.getElementById('codeCard').style.display = 'block';
+    renderRooms();
+}
+
+function buildGrid(words, W, H, directions) {
+    const grid = Array.from({length:H}, () => Array(W).fill(null));
+    const placed = {};
+
+    words.sort((a,b) => b.length - a.length).forEach(word => {
+        let success = false;
+        let attempts = 100;
+        while(!success && attempts > 0) {
+            attempts--;
+            const dir = directions[Math.floor(Math.random() * directions.length)];
+            const r = Math.floor(Math.random() * H);
+            const c = Math.floor(Math.random() * W);
+            
+            if(canPlace(word, r, c, dir, grid, W, H)) {
+                const positions = [];
+                for(let i=0; i<word.length; i++) {
+                    const nr = r + i*dir[0], nc = c + i*dir[1];
+                    grid[nr][nc] = word[i];
+                    positions.push(`${nr}-${nc}`);
+                }
+                placed[word] = positions;
+                success = true;
+            }
+        }
+    });
+
+    const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for(let r=0; r<H; r++) {
+        for(let c=0; c<W; c++) {
+            if(!grid[r][c]) grid[r][c] = alpha[Math.floor(Math.random()*26)];
+        }
+    }
+    return {grid, placed};
+}
+
+function canPlace(word, r, c, dir, grid, W, H) {
+    for(let i=0; i<word.length; i++) {
+        const nr = r + i*dir[0], nc = c + i*dir[1];
+        if(nr<0 || nr>=H || nc<0 || nc>=W) return false;
+        if(grid[nr][nc] && grid[nr][nc] !== word[i]) return false;
+    }
+    return true;
+}
+
+// --- GAMEPLAY ---
+function joinRoom() {
+    const code = document.getElementById('joinCode').value.toUpperCase();
+    const name = document.getElementById('studentName').value;
+    if(!games[code]) return alert("Room not found!");
+    if(!name) return alert("Enter your name!");
+
+    currentGame = games[code];
+    currentGame.playerName = name;
+    foundWords.clear();
+    
+    document.getElementById('joinScreen').classList.add('hidden');
+    document.getElementById('playScreen').classList.remove('hidden');
+    document.getElementById('playTitle').innerText = currentGame.title;
+    
+    renderPlayGrid();
+    renderClues();
+    startTimer();
+    
+    // Refresh Anti-Cheat
+    window.onbeforeunload = () => "Game in progress! Progress will be lost.";
+}
+
+function renderPlayGrid() {
+    const container = document.getElementById('gridContainer');
+    container.innerHTML = '';
+    const gridEl = document.createElement('div');
+    gridEl.className = 'word-grid';
+    gridEl.style.gridTemplateColumns = `repeat(${currentGame.W}, 34px)`;
+
+    currentGame.grid.forEach((row, r) => {
+        row.forEach((char, c) => {
+            const cell = document.createElement('div');
+            cell.className = 'grid-cell';
+            cell.innerText = char;
+            cell.dataset.pos = `${r}-${c}`;
+            cell.onmousedown = () => startSelect(r, c);
+            cell.onmouseenter = () => updateSelect(r, c);
+            cell.onmouseup = () => endSelect();
+            gridEl.appendChild(cell);
+        });
+    });
+    container.appendChild(gridEl);
+}
+
+function renderClues() {
+    const list = document.getElementById('clueList');
+    list.innerHTML = currentGame.data.map(item => `
+        <div class="clue-item" id="clue-${item.w}">❓ ${item.c}</div>
+    `).join('');
+}
+
+function startSelect(r, c) { isMouseDown = true; startCell = {r, c}; }
+function updateSelect(r, c) {
+    if(!isMouseDown) return;
+    document.querySelectorAll('.grid-cell').forEach(el => el.classList.remove('highlighted'));
+    getLine(startCell.r, startCell.c, r, c).forEach(pos => {
+        document.querySelector(`[data-pos="${pos}"]`).classList.add('highlighted');
+    });
+}
+
+function endSelect() {
+    isMouseDown = false;
+    const selected = Array.from(document.querySelectorAll('.highlighted')).map(el => el.dataset.pos);
+    const word = checkWord(selected);
+    
+    if(word) {
+        foundWords.add(word);
+        selected.forEach(pos => document.querySelector(`[data-pos="${pos}"]`).classList.add('found'));
+        document.getElementById(`clue-${word}`).classList.add('found');
+        document.getElementById(`clue-${word}`).innerText = `✓ Found: ${word}`;
+        
+        if(foundWords.size === currentGame.data.length) finishGame();
+    }
+    document.querySelectorAll('.grid-cell').forEach(el => el.classList.remove('highlighted'));
+}
+
+function getLine(r1, c1, r2, c2) {
+    const dr = r2 - r1, dc = c2 - c1;
+    const steps = Math.max(Math.abs(dr), Math.abs(dc));
+    if (steps === 0) return [`${r1}-${c1}`];
+    
+    const res = [];
+    const ir = dr / steps, ic = dc / steps;
+    // Only allow straight lines (H, V, or perfect D)
+    if (Math.abs(ir) === 1 || ir === 0) {
+        if (Math.abs(ic) === 1 || ic === 0) {
+            for(let i=0; i<=steps; i++) res.push(`${Math.round(r1 + i*ir)}-${Math.round(c1 + i*ic)}`);
+        }
+    }
+    return res;
+}
+
+function checkWord(posArr) {
+    const posStr = posArr.join(',');
+    const posStrRev = [...posArr].reverse().join(',');
+    for(let word in currentGame.placed) {
+        const target = currentGame.placed[word].join(',');
+        if(target === posStr || target === posStrRev) return word;
+    }
+    return null;
+}
+
+function startTimer() {
+    startTime = Date.now();
+    timerInterval = setInterval(() => {
+        const diff = Math.floor((Date.now() - startTime) / 1000);
+        const m = Math.floor(diff/60).toString().padStart(2, '0');
+        const s = (diff%60).toString().padStart(2, '0');
+        document.getElementById('timer').innerText = `${m}:${s}`;
+    }, 1000);
+}
+
+function finishGame() {
+    clearInterval(timerInterval);
+    const finalTime = document.getElementById('timer').innerText;
+    window.onbeforeunload = null;
+    alert(`Congratulations ${currentGame.playerName}! You finished in ${finalTime}`);
+    leaderboard.push({name: currentGame.playerName, time: finalTime, room: currentGame.code});
+    switchTab('leaderboard');
+    renderLeaderboard();
+}
+
+function renderLeaderboard() {
+    const cont = document.getElementById('lbStats');
+    cont.innerHTML = leaderboard.map(e => `
+        <div class="card" style="margin-bottom:5px; display:flex; justify-content:space-between">
+            <span><strong>${e.name}</strong> (Room: ${e.room})</span>
+            <span style="color:var(--primary)">${e.time}</span>
+        </div>
+    `).join('') || "No one has finished yet!";
+}
+
+function renderRooms() {
+    const cont = document.getElementById('roomList');
+    cont.innerHTML = Object.keys(games).map(code => `
+        <div style="font-size:0.8rem; padding:5px; border-bottom:1px solid #eee">
+            ${games[code].title} - <strong>${code}</strong>
+        </div>
+    `).join('');
+}
+
+// Global Mouse Up to catch release outside grid
+window.onmouseup = () => isMouseDown = false;
+</script>
+</body>
+</html>
